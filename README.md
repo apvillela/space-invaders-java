@@ -1,1 +1,20 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/YGPwAG57)
+## Parte 1 - Análise e Diagnóstico:
+
+ Funcionalidades atualmente implementadas :
+- Criação da janela gráfica através do JFrame
+- Fases com número de inimigos aumentando
+- Pontuação ao matar cada Alien
+- Hit Detection
+- ALien bater na parede e voltar
+- 
+Problemas do projeto :
+- Não segue os princípios da Orientação a Objetos
+- Todas as classes no mesmo arquivo
+- Atributos não protegidos e não encapsulados
+- 
+-
+Proposta de Reorganização :
+
+
+## Parte 2 - Desenvolvimento de Funcionalidades :
+
