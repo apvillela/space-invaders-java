@@ -89,7 +89,7 @@ public class SpaceInvadersGame extends JPanel implements ActionListener, KeyList
         addKeyListener(this);
 
         //load images
-        shipImg = imgFromFile("./ship.png");
+        shipImg = imgFromFile("./ship1.png");
         alienImg = imgFromFile("./alien-white.png");
         alienCyanImg = imgFromFile("./alien-cyan.png");
         alienMagentaImg = imgFromFile("./alien-magenta.png");
