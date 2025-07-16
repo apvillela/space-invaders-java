@@ -1,28 +1,31 @@
 package ifsc.poo;
 
-import javax.swing.JFrame;
+
+
+import javax.swing.*;
 
 public class App {
     public static void main(String[] args) {
-        //window variables
-        //Transformar em classe Janela e iniciar uma janela na class Engine
-        //Iniciar apenas a engine no App
-        int tileSize = 32;
-        int rows = 16;
-        int columns = 16;
-        int boardWidth = tileSize * columns; // 32 * 16 = 512px
-        int boardHeight = tileSize * rows; // 32 * 16 = 512px
-        
-        JFrame frame = new JFrame("Space Invaders");
-        frame.setSize(boardWidth, boardHeight);
-        frame.setLocationRelativeTo(null);
-        frame.setResizable(false);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        //
-        SpaceInvadersGame spaceInvaders = new SpaceInvadersGame();
-        frame.add(spaceInvaders);
-        frame.pack();
-        spaceInvaders.requestFocus();
-        frame.setVisible(true);
+        boolean modoCoop = false;
+
+        if (args.length > 0 && args[0].equalsIgnoreCase("coop")) {
+            modoCoop = true;
+        }
+
+        int largura = 32 * 16;
+        int altura = 32 * 16;
+
+        JFrame janela = new JFrame("Space Invaders - IFSC");
+        janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        janela.setResizable(false);
+
+        MotorDoJogo motor = new MotorDoJogo(modoCoop);
+        janela.add(motor);
+        janela.pack();
+        janela.setSize(largura, altura);
+        janela.setLocationRelativeTo(null);
+        janela.setVisible(true);
+
+        motor.requestFocus();
     }
 }
