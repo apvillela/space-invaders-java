@@ -1,7 +1,5 @@
 package ifsc.poo;
 
-
-
 import javax.swing.*;
 
 public class App {
@@ -29,4 +27,3 @@ public class App {
         motor.requestFocus();
     }
 }
-//falta testar
