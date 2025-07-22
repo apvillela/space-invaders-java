@@ -45,7 +45,7 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
                 alturaTela - tileSize * 2,
                 tileSize * 2, tileSize,
                 tileSize, nave1Img,
-                0, larguraTela / 2, 1
+                0, larguraTela, 1
         );
 
         if (modoCoop) {
