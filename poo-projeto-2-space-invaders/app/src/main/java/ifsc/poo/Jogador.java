@@ -1,36 +1,35 @@
-package ifsc.poo.entidades;
+package ifsc.poo;
 
 import java.awt.Graphics;
 import java.awt.Image;
 import java.util.LinkedList;
 import java.util.List;
 
-public class Jogador {
-    private int x, y;
-    private final int largura;
-    private final int altura;
+public class Jogador extends Entidade {
     private final int velocidade;
     private final Image sprite;
     private final int limiteMinX;
     private final int limiteMaxX;
     private final int playerId;
-
     private final List<Projetil> projeteis;
 
     public Jogador(int xInicial, int yInicial, int largura, int altura,
                    int velocidade, Image sprite,
                    int limiteMinX, int limiteMaxX,
                    int playerId) {
-        this.x = xInicial;
-        this.y = yInicial;
-        this.largura = largura;
-        this.altura = altura;
+        super(xInicial, yInicial, largura, altura);
         this.velocidade = velocidade;
         this.sprite = sprite;
         this.limiteMinX = limiteMinX;
         this.limiteMaxX = limiteMaxX;
         this.playerId = playerId;
         this.projeteis = new LinkedList<>();
+    }
+
+    @Override
+    public void renderizar(Graphics g) {
+        g.drawImage(sprite, x, y, largura, altura, null);
+        projeteis.forEach(p -> p.render(g));
     }
 
     public void moverEsquerda() {
@@ -57,19 +56,9 @@ public class Jogador {
         projeteis.removeIf(p -> p.isOffScreen(alturaTela) || p.isUsado());
     }
 
-    public void renderizar(Graphics g) {
-        g.drawImage(sprite, x, y, largura, altura, null);
-        projeteis.forEach(p -> p.render(g));
-    }
-
     public List<Projetil> getProjeteis() {
         return projeteis;
     }
-
-    public int getX() { return x; }
-    public int getY() { return y; }
-    public int getLargura() { return largura; }
-    public int getAltura() { return altura; }
 
     public int getPlayerId() { return playerId; }
 }

@@ -3,17 +3,15 @@ package ifsc.poo;
 import java.awt.Color;
 import java.awt.Graphics;
 
-public class Projectile {
-    private int x, y;
+public class Projetil extends Entidade {
     private final int width;
     private final int height;
     private final int velocityY;
     private boolean used;
-    private final int playerId; // 1 ou 2
+    private final int playerId;
 
-    public Projectile(int x, int y, int width, int height, int velocityY, int playerId) {
-        this.x = x;
-        this.y = y;
+    public Projetil(int x, int y, int width, int height, int velocityY, int playerId) {
+        super(x, y, width, height);
         this.width = width;
         this.height = height;
         this.velocityY = velocityY;
@@ -21,15 +19,24 @@ public class Projectile {
         this.playerId = playerId;
     }
 
-    public void move() {
-        y += velocityY;
-    }
-
-    public void render(Graphics g) {
+    @Override
+    public void renderizar(Graphics g) {
         if (!used) {
             g.setColor(playerId == 1 ? Color.WHITE : Color.GREEN);
             g.fillRect(x, y, width, height);
         }
+    }
+
+    public void move() {
+        y += velocityY;
+    }
+
+    public void mover() {
+        move();
+    }
+
+    public void render(Graphics g) {
+        renderizar(g);
     }
 
     public boolean isOffScreen(int heightLimit) {
@@ -40,12 +47,14 @@ public class Projectile {
         used = true;
     }
 
+    public boolean isUsado() {
+        return used;
+    }
+
     public boolean isUsed() {
         return used;
     }
 
-    public int getX() { return x; }
-    public int getY() { return y; }
     public int getWidth() { return width; }
     public int getHeight() { return height; }
 
