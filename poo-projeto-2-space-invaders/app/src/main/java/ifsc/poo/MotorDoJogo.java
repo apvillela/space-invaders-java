@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
@@ -19,6 +20,7 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
     private Jogador jogador2 = null;
 
     private final GerenciadorDeAliens gerenciador;
+    private final GerenciadorDeFases gerenciadorFases;
     private final Timer loop;
     private boolean gameOver = false;
     private int pontuacao = 0;
@@ -64,7 +66,8 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
         }
 
         gerenciador = new GerenciadorDeAliens(larguraTela, alturaTela);
-        criarAliensSimples();
+        gerenciadorFases = new GerenciadorDeFases(tileSize, alienImagens);
+        adicionarAliensNaFase();
 
         loop = new Timer(1000 / 60, this);
         loop.start();
@@ -74,30 +77,10 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
         return new ImageIcon(getClass().getClassLoader().getResource(nome)).getImage();
     }
 
-    private void criarAliensSimples() {
-        int alienLargura = tileSize * 2;
-        int alienAltura = tileSize;
-        int inicioX = tileSize;
-        int inicioY = tileSize;
-        int linhas = 4; 
-        int colunas = 4;
-
-        CorEVidaAliens[] tipos = CorEVidaAliens.values();
-
-        for (int i = 0; i < colunas; i++) {
-            for (int j = 0; j < linhas; j++) {
-                CorEVidaAliens tipo = tipos[j % tipos.length];
-                Image sprite = alienImagens.get(tipo);
-                
-                Alien alien = new Alien(
-                        inicioX + i * alienLargura,
-                        inicioY + j * alienAltura,
-                        alienLargura,
-                        alienAltura,
-                        tipo, sprite
-                );
-                gerenciador.adicionarAlien(alien);
-            }
+    private void adicionarAliensNaFase() {
+        List<Alien> aliens = gerenciadorFases.criarAliensParaFase();
+        for (Alien alien : aliens) {
+            gerenciador.adicionarAlien(alien);
         }
     }
 
@@ -118,6 +101,7 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
             g.drawString("Fim de Jogo! Pontuação: " + pontuacao, 10, 30);
         } else {
             g.drawString("Pontuação: " + pontuacao, 10, 30);
+            g.drawString("Fase: " + gerenciadorFases.getFaseAtual(), 10, 60);
         }
     }
 
@@ -138,7 +122,8 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
 
             if (gerenciador.todosMortos()) {
                 gerenciador.limpar();
-                criarAliensSimples(); // depois você substitui por leitura de arquivo
+                gerenciadorFases.proximaFase();
+                adicionarAliensNaFase();
             }
 
             repaint();
