@@ -3,7 +3,8 @@ package ifsc.poo;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
 
@@ -24,7 +25,7 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
 
     private final Image nave1Img;
     private final Image nave2Img;
-    private final Image alienImg;
+    private final Map<CorEVidaAliens, Image> alienImagens;
 
     private final boolean modoCoop;
 
@@ -38,7 +39,11 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
 
         nave1Img = carregarImagem("ship1.png");
         nave2Img = carregarImagem("ship2.png");
-        alienImg = carregarImagem("alien-white.png");
+  
+        alienImagens = new HashMap<>();
+        for (CorEVidaAliens tipo : CorEVidaAliens.values()) {
+            alienImagens.put(tipo, carregarImagem(tipo.getNomeSprite()));
+        }
 
         jogador1 = new Jogador(
                 larguraTela / 4 - tileSize,
@@ -74,17 +79,22 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
         int alienAltura = tileSize;
         int inicioX = tileSize;
         int inicioY = tileSize;
-        int linhas = 3;
+        int linhas = 4; 
         int colunas = 4;
+
+        CorEVidaAliens[] tipos = CorEVidaAliens.values();
 
         for (int i = 0; i < colunas; i++) {
             for (int j = 0; j < linhas; j++) {
+                CorEVidaAliens tipo = tipos[j % tipos.length];
+                Image sprite = alienImagens.get(tipo);
+                
                 Alien alien = new Alien(
                         inicioX + i * alienLargura,
                         inicioY + j * alienAltura,
                         alienLargura,
                         alienAltura,
-                        1, 1, alienImg
+                        tipo, sprite
                 );
                 gerenciador.adicionarAlien(alien);
             }

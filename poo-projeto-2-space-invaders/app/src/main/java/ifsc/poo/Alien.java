@@ -4,15 +4,15 @@ import java.awt.Graphics;
 import java.awt.Image;
 
 public class Alien extends Entidade {
-    private final int nivel;
-    private int vida;
+    private final CorEVidaAliens tipo;
+    private int vidaAtual;
     private final Image sprite;
     private boolean vivo;
 
-    public Alien(int x, int y, int largura, int altura, int nivel, int vida, Image sprite) {
+    public Alien(int x, int y, int largura, int altura, CorEVidaAliens tipo, Image sprite) {
         super(x, y, largura, altura);
-        this.nivel = nivel;
-        this.vida = vida;
+        this.tipo = tipo;
+        this.vidaAtual = tipo.getPontosDeVida();
         this.sprite = sprite;
         this.vivo = true;
     }
@@ -29,10 +29,10 @@ public class Alien extends Entidade {
         y += deltaY;
     }
 
-    public void tomarDano(int dano) {
+    public void receberDano(int dano) {
         if (!vivo) return;
-        vida -= dano;
-        if (vida <= 0) {
+        vidaAtual -= dano;
+        if (vidaAtual <= 0) {
             vivo = false;
         }
     }
@@ -45,10 +45,23 @@ public class Alien extends Entidade {
         return vivo;
     }
 
-    public void receberDano(int dano) {
-        tomarDano(dano);
+    public int calcularPontos() {
+        return tipo.calcularPontos();
     }
 
-    public int getNivel() { return nivel; }
-    public int getVida() { return vida; }
+    public CorEVidaAliens getTipo() {
+        return tipo;
+    }
+
+    public int getNivel() { 
+        return tipo.getNivel(); 
+    }
+    
+    public int getVidaAtual() { 
+        return vidaAtual; 
+    }
+
+    public int getVidaMaxima() {
+        return tipo.getPontosDeVida();
+    }
 }

@@ -60,7 +60,7 @@ public class GerenciadorDeAliens {
                         proj.markUsed();
                         alien.receberDano(1);
                         if (!alien.estaVivo()) {
-                            pontos += alien.getNivel() * 100;
+                            pontos += alien.calcularPontos();
                         }
                         break;
                     }
