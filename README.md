@@ -23,4 +23,6 @@ Proposta de Reorganização :
 - Atualização Diagrama de Classes (Trabalho repetitivo mas a falta poucas classes pra adicionar no projeto final)
 - Trocar o sprite do ship2 que eu nao consegui funcionar com o outro tive que mudar pra uma copia do ship1
 - VALIDAR COM PROFESSOR O QUE FOI FEITO ATÉ AGORA E VER O QUE DA PRA MELHORAR!!!
-- atualizar git ignore com o site gitignore.io 
+- atualizar git ignore com o site gitignore.io
+- alterar o layout das fases em /arranjos/dificuldade. fiz meio sem pensar muito e acho que o 1, 3 e 4 poderiam dar uma mudada
+ 
