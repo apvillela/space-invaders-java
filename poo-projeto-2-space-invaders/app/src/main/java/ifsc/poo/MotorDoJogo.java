@@ -117,7 +117,10 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
                 jogador2.atualizarProjeteis(alturaTela);
             }
 
-            gerenciador.atualizar();
+            boolean alienChegouAoJogador = gerenciador.atualizar(jogador1.getY());
+            if (alienChegouAoJogador) {
+                gameOver = true;
+            }
 
             int pontos1 = gerenciador.verificarColisoes(jogador1.getProjeteis());
             int pontos2 = modoCoop ? gerenciador.verificarColisoes(jogador2.getProjeteis()) : 0;

@@ -25,11 +25,12 @@ public class GerenciadorDeAliens {
         aliens.add(alien);
     }
 
-    public void atualizar() {
-        moverAliens();
+    public boolean atualizar(int posicaoYJogadores) {
+        return moverAliens(posicaoYJogadores);
     }
 
-    public void moverAliens() {
+    public boolean moverAliens(int posicaoYJogadores) {
+        
         boolean baterNaParede = false;
 
         for (Alien alien : aliens) {
@@ -38,6 +39,10 @@ public class GerenciadorDeAliens {
 
                 if (alien.getX() + alien.getLargura() >= larguraTela || alien.getX() <= 0) {
                     baterNaParede = true;
+                }
+
+                if (alien.getY() >= posicaoYJogadores) {
+                    return true; // Game Over!
                 }
             }
         }
@@ -49,6 +54,8 @@ public class GerenciadorDeAliens {
                 alien.mover(velocidadeX * 2, alien.getAltura()); // desce uma linha
             }
         }
+
+        return false; // Jogo continua
     }
 
     public int verificarColisoes(List<Projetil> projeteis) {
