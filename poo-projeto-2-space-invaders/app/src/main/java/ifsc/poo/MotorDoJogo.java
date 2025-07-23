@@ -78,9 +78,13 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
     }
 
     private void adicionarAliensNaFase() {
-        List<Alien> aliens = gerenciadorFases.criarAliensParaFase();
-        for (Alien alien : aliens) {
-            gerenciador.adicionarAlien(alien);
+        try {
+            List<Alien> aliens = gerenciadorFases.criarAliensParaFase();
+            for (Alien alien : aliens) {
+                gerenciador.adicionarAlien(alien);
+            }
+        } catch (Exception e) {
+            System.err.println("Erro ao carregar fase kkkkk: " + e.getMessage());
         }
     }
 
