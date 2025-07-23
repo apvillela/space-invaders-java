@@ -34,3 +34,9 @@ application {
     // Define the main class for the application.
     mainClass = 'ifsc.poo.App'
 }
+
+run {
+    if (project.hasProperty('appArgs')) {
+        args = appArgs.split(',')
+    }
+}
