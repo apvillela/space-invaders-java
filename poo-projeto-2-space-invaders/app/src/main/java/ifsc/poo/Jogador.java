@@ -29,7 +29,7 @@ public class Jogador extends Entidade {
     @Override
     public void renderizar(Graphics g) {
         g.drawImage(sprite, x, y, largura, altura, null);
-        projeteis.forEach(p -> p.render(g));
+        projeteis.forEach(p -> p.renderizar(g));
     }
 
     public void moverEsquerda() {

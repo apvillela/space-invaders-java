@@ -59,29 +59,7 @@ public class GerenciadorDeAliens {
     }
 
     public int verificarColisoes(List<Projetil> projeteis) {
-        int pontos = 0;
-        for (Projetil proj : projeteis) {
-            if (!proj.isUsado()) {
-                for (Alien alien : aliens) {
-                    if (alien.estaVivo() && colidir(proj, alien)) {
-                        proj.markUsed();
-                        alien.receberDano(1);
-                        if (!alien.estaVivo()) {
-                            pontos += alien.calcularPontos();
-                        }
-                        break;
-                    }
-                }
-            }
-        }
-        return pontos;
-    }
-
-    private boolean colidir(Projetil p, Alien a) {
-        return p.getX() < a.getX() + a.getLargura() &&
-                p.getX() + p.getWidth() > a.getX() &&
-                p.getY() < a.getY() + a.getAltura() &&
-                p.getY() + p.getHeight() > a.getY();
+        return CollisionManager.processarColisaoProjetilAlien(projeteis, aliens);
     }
 
     public void renderizar(Graphics g) {

@@ -3,79 +3,62 @@ package ifsc.poo;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
-
-    private final int tileSize = 32;
-    private final int colunas = 16;
-    private final int linhas = 16;
-
-    private final int larguraTela = tileSize * colunas;
-    private final int alturaTela = tileSize * linhas;
 
     private final Jogador jogador1;
     private Jogador jogador2 = null;
 
     private final GerenciadorDeAliens gerenciador;
     private final GerenciadorDeFases gerenciadorFases;
+    private final GameStateManager gameState;
+    private final InputManager inputManager;
+    private final ResourceManager resourceManager;
     private final Timer loop;
-    private boolean gameOver = false;
-    private int pontuacao = 0;
-
-    private final Image nave1Img;
-    private final Image nave2Img;
-    private final Map<CorEVidaAliens, Image> alienImagens;
 
     private final boolean modoCoop;
 
     public MotorDoJogo(boolean coop) {
-        setPreferredSize(new Dimension(larguraTela, alturaTela));
+        setPreferredSize(new Dimension(GameConfig.LARGURA_TELA, GameConfig.ALTURA_TELA));
         setBackground(Color.BLACK);
         setFocusable(true);
         addKeyListener(this);
 
         this.modoCoop = coop;
-
-        nave1Img = carregarImagem("ship1.png");
-        nave2Img = carregarImagem("ship2.png");
-  
-        alienImagens = new HashMap<>();
-        for (CorEVidaAliens tipo : CorEVidaAliens.values()) {
-            alienImagens.put(tipo, carregarImagem(tipo.getNomeSprite()));
-        }
+        this.resourceManager = ResourceManager.getInstance();
+        this.gameState = new GameStateManager();
 
         jogador1 = new Jogador(
-                larguraTela / 4 - tileSize,
-                alturaTela - tileSize * 2,
-                tileSize * 2, tileSize,
-                tileSize, nave1Img,
-                0, larguraTela, 1
+                GameConfig.LARGURA_TELA / 4 - GameConfig.TILE_SIZE,
+                GameConfig.ALTURA_TELA - GameConfig.TILE_SIZE * 2,
+                GameConfig.LARGURA_NAVE, GameConfig.ALTURA_NAVE,
+                GameConfig.VELOCIDADE_JOGADOR, 
+                resourceManager.getImagemNave1(),
+                0, modoCoop ? GameConfig.LARGURA_TELA / 2 : GameConfig.LARGURA_TELA, 1
         );
 
         if (modoCoop) {
             jogador2 = new Jogador(
-                    larguraTela * 3 / 4 - tileSize,
-                    alturaTela - tileSize * 2,
-                    tileSize * 2, tileSize,
-                    tileSize, nave2Img,
-                    larguraTela / 2, larguraTela, 2
+                    GameConfig.LARGURA_TELA * 3 / 4 - GameConfig.TILE_SIZE,
+                    GameConfig.ALTURA_TELA - GameConfig.TILE_SIZE * 2,
+                    GameConfig.LARGURA_NAVE, GameConfig.ALTURA_NAVE,
+                    GameConfig.VELOCIDADE_JOGADOR, 
+                    resourceManager.getImagemNave2(),
+                    GameConfig.LARGURA_TELA / 2, GameConfig.LARGURA_TELA, 2
             );
         }
 
-        gerenciador = new GerenciadorDeAliens(larguraTela, alturaTela);
-        gerenciadorFases = new GerenciadorDeFases(tileSize, alienImagens);
+        this.inputManager = new InputManager(jogador1, jogador2, modoCoop);
+        gerenciador = new GerenciadorDeAliens(GameConfig.LARGURA_TELA, GameConfig.ALTURA_TELA);
+        gerenciadorFases = new GerenciadorDeFases(GameConfig.TILE_SIZE, resourceManager.getAlienImagens());
         adicionarAliensNaFase();
 
-        loop = new Timer(1000 / 60, this);
+        loop = new Timer(1000 / GameConfig.FPS, this);
         loop.start();
     }
 
-    private Image carregarImagem(String nome) {
-        return new ImageIcon(getClass().getClassLoader().getResource(nome)).getImage();
-    }
+
 
     private void adicionarAliensNaFase() {
         try {
@@ -101,31 +84,31 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
 
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.BOLD, 24));
-        if (gameOver) {
-            g.drawString("Fim de Jogo! Pontuação: " + pontuacao, 10, 30);
+        if (gameState.isGameOver()) {
+            g.drawString("Fim de Jogo! Pontuação: " + gameState.getPontuacao(), 10, 30);
         } else {
-            g.drawString("Pontuação: " + pontuacao, 10, 30);
+            g.drawString("Pontuação: " + gameState.getPontuacao(), 10, 30);
             g.drawString("Fase: " + gerenciadorFases.getFaseAtual(), 10, 60);
         }
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (!gameOver) {
-            jogador1.atualizarProjeteis(alturaTela);
+        if (gameState.isJogando()) {
+            jogador1.atualizarProjeteis(GameConfig.ALTURA_TELA);
             if (modoCoop && jogador2 != null) {
-                jogador2.atualizarProjeteis(alturaTela);
+                jogador2.atualizarProjeteis(GameConfig.ALTURA_TELA);
             }
 
             boolean alienChegouAoJogador = gerenciador.atualizar(jogador1.getY());
             if (alienChegouAoJogador) {
-                gameOver = true;
+                gameState.terminarJogo();
             }
 
             int pontos1 = gerenciador.verificarColisoes(jogador1.getProjeteis());
             int pontos2 = modoCoop ? gerenciador.verificarColisoes(jogador2.getProjeteis()) : 0;
 
-            pontuacao += pontos1 + pontos2;
+            gameState.adicionarPontos(pontos1 + pontos2);
 
             if (gerenciador.todosMortos()) {
                 gerenciador.limpar();
@@ -142,26 +125,8 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
 
     @Override
     public void keyReleased(KeyEvent e) {
-        if (gameOver) return;
-
-        switch (e.getKeyCode()) {
-            // Jogador 1
-            case KeyEvent.VK_A -> jogador1.moverEsquerda();
-            case KeyEvent.VK_D -> jogador1.moverDireita();
-            case KeyEvent.VK_SPACE -> jogador1.atirar(tileSize / 8, tileSize / 2, -10);
-
-            // Jogador 2
-            case KeyEvent.VK_LEFT -> {
-                if (modoCoop && jogador2 != null) jogador2.moverEsquerda();
-            }
-            case KeyEvent.VK_RIGHT -> {
-                if (modoCoop && jogador2 != null) jogador2.moverDireita();
-            }
-            case KeyEvent.VK_SHIFT -> {
-                if (modoCoop && jogador2 != null)
-                    jogador2.atirar(tileSize / 8, tileSize / 2, -10);
-            }
-        }
+        if (gameState.isGameOver()) return;
+        inputManager.processarInput(e.getKeyCode());
     }
 
     @Override
