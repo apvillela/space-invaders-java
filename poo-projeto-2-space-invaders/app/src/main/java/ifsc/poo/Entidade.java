@@ -1,8 +1,6 @@
 package ifsc.poo;
 
-import java.awt.Graphics;
-
-public abstract class Entidade {
+public abstract class Entidade implements Renderable {
     protected int x, y;
     protected int largura, altura;
 
@@ -12,8 +10,6 @@ public abstract class Entidade {
         this.largura = largura;
         this.altura = altura;
     }
-
-    public abstract void renderizar(Graphics g);
 
     public int getX() { return x; }
     public int getY() { return y; }
