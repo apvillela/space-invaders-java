@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.function.Predicate;
 
-public abstract class EntidadeManager<T extends Entidade> implements GerenciaveisManager<T> {
+public abstract class EntidadeManager<T extends Entidade> implements Renderable {
     protected final List<T> entidades;
     protected final int larguraTela;
     protected final int alturaTela;
@@ -21,29 +21,24 @@ public abstract class EntidadeManager<T extends Entidade> implements Gerenciavei
         this.alturaTela = alturaTela;
     }
 
-    @Override
     public void adicionarEntidade(T entidade) {
         if (entidade != null) {
             entidades.add(entidade);
         }
     }
 
-    @Override
     public void removerEntidade(T entidade) {
         entidades.remove(entidade);
     }
 
-    @Override
     public void limpar() {
         entidades.clear();
     }
 
-    @Override
     public List<T> getEntidades() {
         return Collections.unmodifiableList(entidades);
     }
 
-    @Override
     public int getQuantidadeEntidades() {
         return entidades.size();
     }
@@ -81,4 +76,6 @@ public abstract class EntidadeManager<T extends Entidade> implements Gerenciavei
     public int getAlturaTela() {
         return alturaTela;
     }
+
+    public abstract boolean atualizar();
 } 

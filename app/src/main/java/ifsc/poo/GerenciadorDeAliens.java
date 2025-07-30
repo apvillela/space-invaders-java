@@ -52,7 +52,7 @@ public class GerenciadorDeAliens extends EntidadeManager<Alien> {
     }
 
     public int verificarColisoes(List<Projetil> projeteis) {
-        return CollisionManager.processarColisaoProjetilAlien(projeteis, getEntidadesInternas());
+        return Entidade.processarColisaoProjetilAlien(projeteis, getEntidadesInternas());
     }
 
     public boolean todosMortos() {
