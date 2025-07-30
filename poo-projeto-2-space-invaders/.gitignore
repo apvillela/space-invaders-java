@@ -1,7 +1,0 @@
-.gradle/
-build/
-.vscode/
-*.class
-*.jar
-*.tar
-*.zip
