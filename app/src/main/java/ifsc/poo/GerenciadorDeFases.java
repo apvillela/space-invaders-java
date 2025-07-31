@@ -68,34 +68,6 @@ public class GerenciadorDeFases {
         };
     }
 
-    private List<Alien> criarArranjoSimples() {
-        List<Alien> aliens = new ArrayList<>();
-        int alienLargura = tileSize * 2;
-        int alienAltura = tileSize;
-        int inicioX = tileSize;
-        int inicioY = tileSize;
-        int linhas = 4;
-        int colunas = 4;
-
-        CorEVidaAliens[] tipos = CorEVidaAliens.values();
-
-        for (int i = 0; i < colunas; i++) {
-            for (int j = 0; j < linhas; j++) {
-                CorEVidaAliens tipo = tipos[j % tipos.length];
-                Image sprite = alienImagens.get(tipo);
-                
-                Alien alien = new Alien(
-                        inicioX + i * alienLargura,
-                        inicioY + j * alienAltura,
-                        alienLargura,
-                        alienAltura,
-                        tipo, sprite
-                );
-                aliens.add(alien);
-            }
-        }
-        return aliens;
-    }
 
     public void proximaFase() {
         faseAtual++;
