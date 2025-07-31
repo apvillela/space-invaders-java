@@ -3,7 +3,7 @@ package ifsc.poo;
 import java.awt.Color;
 import java.awt.Graphics;
 
-public class Projetil extends Entidade implements Renderable {
+public class Projetil extends Entidade {
     private final int velocityY;
     private boolean usado;
     private final int playerId;
