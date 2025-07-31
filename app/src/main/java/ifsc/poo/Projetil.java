@@ -11,15 +11,8 @@ public class Projetil extends Entidade implements Renderable {
     public Projetil(int x, int y, int largura, int altura, int velocityY, int playerId) {
         super(x, y, largura, altura);
         
-        if (playerId <= 0) {
-            throw new IllegalArgumentException("Player ID deve ser positivo: " + playerId);
-        }
-        if (velocityY == 0) {
-            throw new IllegalArgumentException("Velocidade Y não pode ser zero");
-        }
-        
         this.velocityY = velocityY;
-        this.usado = false;
+        setUsado(false);
         this.playerId = playerId;
     }
 
@@ -27,7 +20,7 @@ public class Projetil extends Entidade implements Renderable {
     public void renderizar(Graphics g) {
         if (!usado) {
             g.setColor(playerId == 1 ? Color.WHITE : Color.GREEN);
-            g.fillRect(x, y, largura, altura);
+            g.fillRect(getX(), getY(), getLargura(), getAltura());
         }
     }
 
@@ -36,14 +29,11 @@ public class Projetil extends Entidade implements Renderable {
     }
 
     public boolean isOffScreen(int heightLimit) {
-        if (heightLimit <= 0) {
-            throw new IllegalArgumentException("Limite de altura deve ser positivo: " + heightLimit);
-        }
         return getY() < 0 || getY() > heightLimit;
     }
 
     public void marcarComoUsado() {
-        usado = true;
+        setUsado(true);
     }
 
     public boolean isUsado() {
@@ -54,7 +44,7 @@ public class Projetil extends Entidade implements Renderable {
         return playerId;
     }
 
-    public int getVelocityY() {
-        return velocityY;
+    public void setUsado(boolean usado) {
+        this.usado = usado;
     }
 }

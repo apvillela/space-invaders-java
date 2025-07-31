@@ -33,7 +33,7 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
 
         this.modoCoop = coop;
         
-        this.pontuacao = 0;
+        setPontuacao(0);
         this.gameOver = false;
         this.pausado = false;
 
@@ -95,40 +95,22 @@ public class MotorDoJogo extends JPanel implements ActionListener, KeyListener {
         return alienImagens;
     }
 
-    public Image getImagemAlien(CorEVidaAliens tipo) {
-        return alienImagens.get(tipo);
-    }
-
     public void adicionarPontos(int pontos) {
-        if (pontos < 0) {
-            throw new IllegalArgumentException("Pontos não podem ser negativos: " + pontos);
-        }
-        this.pontuacao += pontos;
+        setPontuacao(getPontuacao() + pontos);
     }
 
     public void terminarJogo() {
         this.gameOver = true;
     }
 
-    public void reiniciarJogo() {
-        this.pontuacao = 0;
-        this.gameOver = false;
-        this.pausado = false;
-    }
 
-    public void pausar() {
-        if (gameOver) {
-            throw new IllegalStateException("Não é possível pausar um jogo que já terminou");
-        }
-        this.pausado = true;
-    }
-
-    public void despausar() {
-        this.pausado = false;
-    }
 
     public int getPontuacao() {
         return pontuacao;
+    }
+    
+    public void setPontuacao(int pontuacao) {
+        this.pontuacao = pontuacao;
     }
 
     public boolean isGameOver() {

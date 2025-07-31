@@ -12,15 +12,15 @@ public class Alien extends Entidade {
     public Alien(int x, int y, int largura, int altura, CorEVidaAliens tipo, Image sprite) {
         super(x, y, largura, altura);
         this.tipo = tipo;
-        this.vidaAtual = tipo.getPontosDeVida();
+        setVidaAtual(tipo.getPontosDeVida());
         this.sprite = sprite;
-        this.vivo = true;
+        setVivo(true);
     }
 
     @Override
     public void renderizar(Graphics g) {
         if (vivo) {
-            g.drawImage(sprite, x, y, largura, altura, null);
+            g.drawImage(sprite, getX(), getY(), getLargura(), getAltura(), null);
         }
     }
 
@@ -31,12 +31,8 @@ public class Alien extends Entidade {
         setVidaAtual(novaVida);
         
         if (vidaAtual <= 0) {
-            vivo = false;
+            setVivo(false);
         }
-    }
-
-    public boolean isVivo() {
-        return vivo;
     }
 
     public boolean estaVivo() {
@@ -65,5 +61,9 @@ public class Alien extends Entidade {
 
     public void setVidaAtual(int vida) {
         this.vidaAtual = vida;
+    }
+    
+    public void setVivo(boolean vivo) {
+        this.vivo = vivo;
     }
 }

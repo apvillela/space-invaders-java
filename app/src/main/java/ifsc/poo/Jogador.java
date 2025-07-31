@@ -2,7 +2,6 @@ package ifsc.poo;
 
 import java.awt.Graphics;
 import java.awt.Image;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
@@ -21,19 +20,6 @@ public class Jogador extends Entidade {
                    int playerId) {
         super(xInicial, yInicial, largura, altura);
         
-        if (velocidade <= 0) {
-            throw new IllegalArgumentException("Velocidade deve ser positiva: " + velocidade);
-        }
-        if (sprite == null) {
-            throw new IllegalArgumentException("Sprite não pode ser null");
-        }
-        if (limiteMinX < 0 || limiteMaxX <= limiteMinX) {
-            throw new IllegalArgumentException("Limites inválidos: min=" + limiteMinX + ", max=" + limiteMaxX);
-        }
-        if (playerId <= 0) {
-            throw new IllegalArgumentException("Player ID deve ser positivo: " + playerId);
-        }
-        
         this.velocidade = velocidade;
         this.sprite = sprite;
         this.limiteMinX = limiteMinX;
@@ -44,7 +30,7 @@ public class Jogador extends Entidade {
 
     @Override
     public void renderizar(Graphics g) {
-        g.drawImage(sprite, x, y, largura, altura, null);
+        g.drawImage(sprite, getX(), getY(), getLargura(), getAltura(), null);
         projeteis.forEach(p -> p.renderizar(g));
     }
 
@@ -63,10 +49,6 @@ public class Jogador extends Entidade {
     }
 
     public void atirar(int larguraProjetil, int alturaProjetil, int velocidadeProjetil) {
-        if (larguraProjetil <= 0 || alturaProjetil <= 0) {
-            throw new IllegalArgumentException("Dimensões do projétil devem ser positivas");
-        }
-        
         int projX = getX() + (getLargura() * 15 / 32);
         int projY = getY();
         Projetil novo = new Projetil(projX, projY, larguraProjetil, alturaProjetil, velocidadeProjetil, playerId);
@@ -88,9 +70,5 @@ public class Jogador extends Entidade {
 
     public int getPlayerId() { return playerId; }
 
-    public int getVelocidade() { return velocidade; }
 
-    public int getLimiteMinX() { return limiteMinX; }
-
-    public int getLimiteMaxX() { return limiteMaxX; }
 }
